@@ -1,0 +1,13 @@
+* text=auto
+
+*.sh text eol=lf
+*.md text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+install text eol=lf
+bin/cwrgen text eol=lf
+config/*.properties text eol=lf
+config/overrides/*.properties text eol=lf
+config/overrides/.gitkeep text eol=lf

@@ -1,0 +1,51 @@
+name: CWRGen Integration
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  linux-integration:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout CWRGen
+        uses: actions/checkout@v6
+        with:
+          path: cwrgen
+
+      - name: Checkout integration harness
+        uses: actions/checkout@v6
+        with:
+          repository: eduradohe/cwrgen-integration
+          ref: main
+          path: cwrgen-integration
+
+      - name: Run Linux integration tests
+        run: CWGEN_SOURCE="$GITHUB_WORKSPACE/cwrgen" ./cwrgen-integration/scripts/run-all.sh
+
+  windows-integration:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout CWRGen
+        uses: actions/checkout@v6
+        with:
+          path: cwrgen
+
+      - name: Checkout integration harness
+        uses: actions/checkout@v6
+        with:
+          repository: eduradohe/cwrgen-integration
+          ref: main
+          path: cwrgen-integration
+
+      - name: Run Windows install smoke tests
+        shell: pwsh
+        run: .\cwrgen-integration\scripts\windows-ci\run-install-smoke.ps1 -CwgenSource .\cwrgen

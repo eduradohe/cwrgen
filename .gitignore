@@ -1,0 +1,10 @@
+## build output
+target/
+**/target/
+
+## local agent steering
+AGENTS.md
+
+## local/private configuration overrides
+config/overrides/*
+!config/overrides/.gitkeep
